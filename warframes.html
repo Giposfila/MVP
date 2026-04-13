@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wireframes - Explainable AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base wireframe styles ensuring grayscale and sketch-like appearance */
+        body { font-family: monospace; background-color: #f3f4f6; color: #111827; }
+        .wf-container { max-width: 1024px; margin: 0 auto; background-color: #ffffff; min-height: 100vh; border-left: 2px solid #e5e7eb; border-right: 2px solid #e5e7eb; position: relative; }
+        .wf-box { border: 2px dashed #9ca3af; background-color: #f9fafb; display: flex; align-items: center; justify-content: center; text-align: center; }
+        .wf-btn { border: 2px solid #374151; background-color: #e5e7eb; padding: 0.5rem 1rem; font-weight: bold; cursor: pointer; display: inline-block; text-transform: uppercase; }
+        .wf-btn:hover { background-color: #d1d5db; }
+        .wf-btn-primary { background-color: #374151; color: white; }
+        .wf-btn-primary:hover { background-color: #1f2937; }
+        .wf-header { border-bottom: 2px solid #e5e7eb; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; background-color: #ffffff; }
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Floating Navigation strictly for demonstration purposes */
+        .demo-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: white; border: 2px solid black; padding: 10px; z-index: 1000; box-shadow: 4px 4px 0px black; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;}
+        .demo-nav button { border: 1px solid gray; padding: 5px 10px; background: #eee; cursor: pointer; font-family: monospace; font-size: 12px; }
+        .demo-nav button:hover { background: #ccc; }
+    </style>
+</head>
+<body>
+
+    <!-- Demo Navigation -->
+    <div class="demo-nav">
+        <strong>Навигация (Прототип):</strong>
+        <button onclick="nav('screen1')">1. Вход</button>
+        <button onclick="nav('screen2')">2. Процессинг</button>
+        <button onclick="nav('screen3')">3. Отчет</button>
+        <button onclick="nav('screen4')">4. Карта (Diff)</button>
+        <button onclick="nav('screen5')">5. Реестр</button>
+    </div>
+
+    <div class="wf-container">
+
+        <!-- ========================================== -->
+        <!-- ЭКРАН 1: Интеллектуальный вход -->
+        <!-- ========================================== -->
+        <div id="screen1" class="screen active">
+            <!-- Header -->
+            <header class="wf-header">
+                <div class="font-bold text-xl flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gray-800 rounded-sm"></div>
+                    [LOGO] X-Fact
+                </div>
+                <nav class="hidden md:flex gap-6 text-gray-600 font-bold">
+                    <a href="#" onclick="nav('screen5')" class="hover:underline">Моя история</a>
+                    <a href="#" class="hover:underline">База знаний</a>
+                    <a href="#" class="hover:underline">API для медиа</a>
+                </nav>
+                <div class="w-10 h-10 rounded-full border-2 border-gray-400 bg-gray-200"></div>
+            </header>
+
+            <!-- Hero & Input -->
+            <main class="p-8 max-w-3xl mx-auto mt-10">
+                <h1 class="text-3xl font-bold text-center mb-8 uppercase tracking-wider">Проверьте любую новость за 10 секунд</h1>
+                
+                <div class="border-4 border-gray-800 p-2 bg-white mb-6 relative">
+                    <textarea class="w-full h-32 p-4 outline-none resize-none font-sans text-lg bg-transparent" placeholder="Вставьте текст новости, ссылку или загрузите скриншот..."></textarea>
+                    <div class="absolute bottom-4 left-4 flex gap-4">
+                        <button class="w-8 h-8 wf-box" title="Прикрепить файл">📎</button>
+                    </div>
+                    <div class="absolute bottom-4 right-4">
+                        <button class="wf-btn wf-btn-primary px-8 py-3 text-lg" onclick="simulateLoading()">Анализировать ➔</button>
+                    </div>
+                </div>
+
+                <!-- Trending / Кеш -->
+                <div class="mt-16">
+                    <h2 class="text-xl font-bold border-b-2 border-gray-300 pb-2 mb-6">Сейчас обсуждают (Уже проверено)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border-2 border-gray-300 p-4 cursor-pointer hover:bg-gray-50" onclick="nav('screen3')">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-gray-800 text-white px-2 py-1 text-xs font-bold">ФЕЙК</span>
+                                <span class="text-gray-400 text-xs">2 мин назад</span>
+                            </div>
+                            <p class="font-bold">Новые штрафы за прогулки в парках с 1 мая...</p>
+                        </div>
+                        <div class="border-2 border-gray-300 p-4 cursor-pointer hover:bg-gray-50" onclick="nav('screen3')">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="bg-gray-400 text-white px-2 py-1 text-xs font-bold">ПРАВДА</span>
+                                <span class="text-gray-400 text-xs">15 мин назад</span>
+                            </div>
+                            <p class="font-bold">Изменение ключевой ставки ЦБ до 16%...</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ЭКРАН 2: Процессинг -->
+        <!-- ========================================== -->
+        <div id="screen2" class="screen">
+            <header class="wf-header opacity-50">
+                <div class="font-bold text-xl">[LOGO] X-Fact</div>
+            </header>
+
+            <main class="flex flex-col justify-center items-center h-[70vh] px-4">
+                <div class="w-24 h-24 border-8 border-gray-200 border-t-gray-800 rounded-full animate-spin mb-8"></div>
+                
+                <h2 class="text-2xl font-bold mb-8">Ищем в официальных реестрах...</h2>
+
+                <div class="w-full max-w-md border-2 border-gray-300 p-6 bg-white space-y-4">
+                    <div class="flex items-center gap-4 text-gray-800">
+                        <span class="w-6 h-6 flex items-center justify-center border-2 border-gray-800 rounded-full">✓</span>
+                        <span class="font-bold line-through text-gray-500">Поиск первоисточников</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-gray-800">
+                        <span class="w-6 h-6 flex items-center justify-center border-2 border-gray-800 rounded-full animate-pulse">↻</span>
+                        <span class="font-bold text-lg">Сверка цифр и фактов</span>
+                    </div>
+                    <div class="flex items-center gap-4 text-gray-400">
+                        <span class="w-6 h-6 flex items-center justify-center border-2 border-gray-300 rounded-full"></span>
+                        <span>Анализ противоречий</span>
+                    </div>
+                </div>
+
+                <button class="wf-btn mt-12" onclick="nav('screen1')">Отменить проверку</button>
+            </main>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ЭКРАН 3: Аналитический отчет -->
+        <!-- ========================================== -->
+        <div id="screen3" class="screen">
+            <header class="wf-header">
+                <button class="text-gray-500 hover:text-black font-bold" onclick="nav('screen1')">← К поиску</button>
+                <div class="w-10 h-10 rounded-full border-2 border-gray-400 bg-gray-200"></div>
+            </header>
+
+            <main class="p-8 max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Левая колонка: Елена (Summary) -->
+                <div class="md:col-span-1 space-y-6">
+                    <div class="border-2 border-gray-800 p-6 text-center bg-gray-50">
+                        <h3 class="text-sm text-gray-500 uppercase font-bold mb-4">Индекс Аргументации</h3>
+                        <div class="text-6xl font-black text-gray-900 mb-2">15<span class="text-2xl text-gray-400">/100</span></div>
+                        <div class="text-lg font-bold border-t-2 border-gray-300 mt-4 pt-4 uppercase">Фейк / Манипуляция</div>
+                    </div>
+
+                    <div class="border-2 border-gray-300 p-4">
+                        <p class="mb-4"><strong>Вывод:</strong> Это старый фейк 2021 года, адаптированный под текущую дату. Ссылки ведут на фишинговый сайт, официальных постановлений не обнаружено.</p>
+                        <button class="wf-btn wf-btn-primary w-full flex justify-center items-center gap-2" onclick="openModal('shareModal')">
+                            <span>📤</span> Поделиться резюме
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Артем (RAG + Evidence) -->
+                <div class="md:col-span-2 space-y-8">
+                    <div>
+                        <h2 class="text-xl font-bold mb-4 border-b-2 border-gray-800 pb-2">Найденные первоисточники</h2>
+                        <ul class="space-y-3">
+                            <li class="p-3 border border-gray-300 flex justify-between items-center bg-white">
+                                <div>
+                                    <span class="text-xs font-bold bg-gray-200 px-2 py-1 mr-2">Level 1: Официальный реестр</span>
+                                    <a href="#" class="underline">Постановление №142 от 2021 года (PDF)</a>
+                                </div>
+                                <span class="text-gray-400">↗</span>
+                            </li>
+                            <li class="p-3 border border-gray-300 flex justify-between items-center bg-white">
+                                <div>
+                                    <span class="text-xs font-bold bg-gray-200 px-2 py-1 mr-2">Level 2: Крупное СМИ</span>
+                                    <a href="#" class="underline">Опровержение от РИА Новости (2021)</a>
+                                </div>
+                                <span class="text-gray-400">↗</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xl font-bold mb-4 border-b-2 border-gray-800 pb-2">Выявленные противоречия</h2>
+                        
+                        <!-- Accordion Items -->
+                        <div class="border border-gray-300 mb-2">
+                            <div class="p-4 font-bold bg-gray-100 flex justify-between cursor-pointer">
+                                <span>[Искажение] Утверждение про 50% штрафа</span>
+                                <span>▼</span>
+                            </div>
+                            <div class="p-4 bg-white border-t border-gray-300">
+                                В оригинальном документе указан штраф в размере 5%, а не 50%. (см. Постановление №142, стр. 12).
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-300 mb-6">
+                            <div class="p-4 font-bold bg-gray-100 flex justify-between cursor-pointer">
+                                <span>[Дата] Вступает в силу "завтра"</span>
+                                <span>▶</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button class="wf-btn border-gray-800 border-2" onclick="nav('screen4')">Детальное сравнение (Diff) ➔</button>
+                            <button class="wf-btn bg-white text-gray-600 border-gray-300">Скачать PDF-отчет</button>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ЭКРАН 4: Карта противоречий (Diff) -->
+        <!-- ========================================== -->
+        <div id="screen4" class="screen">
+            <header class="wf-header">
+                <button class="text-gray-500 hover:text-black font-bold" onclick="nav('screen3')">← Вернуться к отчету</button>
+                <div class="flex gap-2">
+                    <button class="wf-btn bg-gray-800 text-white">Текстовое сравнение</button>
+                    <button class="wf-btn bg-white text-gray-500">Граф связей</button>
+                </div>
+            </header>
+
+            <main class="p-6 flex flex-col md:flex-row gap-6 h-[85vh]">
+                
+                <!-- Проверяемый текст -->
+                <div class="flex-1 flex flex-col">
+                    <h3 class="font-bold bg-gray-200 p-2 text-center uppercase border border-gray-300 border-b-0">Проверяемый текст (Вброс)</h3>
+                    <div class="border border-gray-300 p-4 bg-white flex-1 overflow-y-auto leading-relaxed text-lg">
+                        ... С завтрашнего дня вводятся новые правила. Штрафы составят <span class="bg-gray-300 px-1 font-bold border-b-2 border-gray-800 cursor-pointer" title="Нажмите для деталей">до 50% от дохода</span> за прогулки в неположенных местах. <span class="bg-gray-200 px-1 italic border-b-2 border-gray-400">Полиция уже получила распоряжения</span>...
+                    </div>
+                </div>
+
+                <!-- Первоисточник -->
+                <div class="flex-1 flex flex-col">
+                    <h3 class="font-bold bg-gray-200 p-2 text-center uppercase border border-gray-300 border-b-0">Оригинал (Постановление №142)</h3>
+                    <div class="border border-gray-300 p-4 bg-gray-50 flex-1 overflow-y-auto leading-relaxed text-lg text-gray-600">
+                        ... В связи с обновлениями от 2021 года, административная ответственность предусматривает взыскание <span class="bg-white px-1 font-bold text-black border border-gray-400">в размере 5%</span>. Распоряжения вступают в силу <span class="font-bold text-black">через 6 месяцев</span> после публикации...
+                    </div>
+                </div>
+
+                <!-- Sidebar Details -->
+                <div class="w-full md:w-80 border-2 border-gray-800 bg-white p-6 flex flex-col">
+                    <h4 class="font-bold uppercase border-b-2 border-gray-800 pb-2 mb-4">Детали искажения</h4>
+                    <p class="text-sm text-gray-500 mb-2">Категория: Манипуляция цифрами</p>
+                    <p class="mb-4">Автор текста намеренно увеличил штраф с 5% до 50%, убрав ноль, чтобы вызвать более сильную эмоциональную реакцию у читателей.</p>
+                    <div class="wf-box h-32 mt-auto">График / Статистика</div>
+                </div>
+
+            </main>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ЭКРАН 5: Реестр проверок -->
+        <!-- ========================================== -->
+        <div id="screen5" class="screen">
+            <header class="wf-header">
+                <div class="font-bold text-xl flex items-center gap-2">
+                    <button class="text-gray-500 mr-4" onclick="nav('screen1')">← На главную</button>
+                    Моя история проверок
+                </div>
+            </header>
+
+            <main class="p-8 max-w-5xl mx-auto">
+                <!-- Search & Filters -->
+                <div class="flex gap-4 mb-8">
+                    <input type="text" placeholder="Искать по прошлым запросам..." class="flex-1 p-3 border-2 border-gray-300 outline-none">
+                    <select class="p-3 border-2 border-gray-300 bg-white cursor-pointer">
+                        <option>Все даты</option>
+                        <option>За неделю</option>
+                    </select>
+                    <select class="p-3 border-2 border-gray-300 bg-white cursor-pointer">
+                        <option>Все вердикты</option>
+                        <option>Только Фейки</option>
+                    </select>
+                </div>
+
+                <!-- Data Table -->
+                <div class="border-2 border-gray-300 bg-white">
+                    <div class="grid grid-cols-12 p-4 font-bold bg-gray-100 border-b-2 border-gray-300">
+                        <div class="col-span-2">Дата</div>
+                        <div class="col-span-6">Фрагмент текста</div>
+                        <div class="col-span-3">Индекс (Вердикт)</div>
+                        <div class="col-span-1 text-center">Действия</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer items-center" onclick="nav('screen3')">
+                        <div class="col-span-2 text-sm text-gray-500">Сегодня, 18:45</div>
+                        <div class="col-span-6 font-bold truncate pr-4">С завтрашнего дня новые штрафы за прогулки...</div>
+                        <div class="col-span-3 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded bg-gray-800 text-white flex items-center justify-center font-bold text-xs">15</span>
+                            <span class="text-sm font-bold uppercase">Фейк</span>
+                        </div>
+                        <div class="col-span-1 text-center text-xl">↗</div>
+                    </div>
+
+                    <div class="grid grid-cols-12 p-4 border-b border-gray-200 hover:bg-gray-50 cursor-pointer items-center" onclick="nav('screen3')">
+                        <div class="col-span-2 text-sm text-gray-500">Вчера, 12:10</div>
+                        <div class="col-span-6 font-bold truncate pr-4">Ключевая ставка повышена до 16%</div>
+                        <div class="col-span-3 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded bg-gray-300 text-black flex items-center justify-center font-bold text-xs">95</span>
+                            <span class="text-sm font-bold uppercase">Правда</span>
+                        </div>
+                        <div class="col-span-1 text-center text-xl">↗</div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center gap-2 mt-8">
+                    <button class="wf-btn px-3 py-1 bg-white text-gray-400 border-gray-300">Пред.</button>
+                    <button class="wf-btn px-3 py-1 bg-gray-800 text-white">1</button>
+                    <button class="wf-btn px-3 py-1 bg-white">2</button>
+                    <button class="wf-btn px-3 py-1 bg-white">3</button>
+                    <button class="wf-btn px-3 py-1 bg-white">След.</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ЭКРАН 6: Modal - Share & Export -->
+        <!-- ========================================== -->
+        <div id="shareModal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center hidden" style="z-index: 50;">
+            <div class="bg-white border-4 border-gray-800 w-full max-w-2xl flex flex-col">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center p-4 border-b-2 border-gray-800">
+                    <h2 class="text-xl font-bold uppercase">Экспорт результата</h2>
+                    <button class="text-3xl font-bold leading-none hover:text-gray-500" onclick="closeModal('shareModal')">×</button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex border-b-2 border-gray-300 bg-gray-100">
+                    <button class="flex-1 py-3 font-bold bg-white border-t-4 border-gray-800">Для соцсетей (Картинка)</button>
+                    <button class="flex-1 py-3 font-bold text-gray-500 hover:bg-gray-200">Для работы (PDF/Текст)</button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="p-6 flex flex-col items-center">
+                    
+                    <!-- Preview Card -->
+                    <div class="w-80 h-80 border-2 border-gray-800 bg-gray-50 flex flex-col p-6 text-center mb-6 shadow-lg shadow-gray-300 relative">
+                        <div class="text-xs uppercase font-bold text-gray-400 mb-4">[LOGO] Проверено ИИ</div>
+                        <h3 class="font-bold text-lg mb-2 line-clamp-3">С завтрашнего дня новые штрафы за прогулки...</h3>
+                        <div class="text-5xl font-black text-gray-900 my-4">ФЕЙК</div>
+                        <p class="text-sm mt-auto border-t-2 border-gray-300 pt-2">Найдено 3 манипуляции. Достоверность: 15/100</p>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="w-full">
+                        <p class="text-center font-bold text-sm text-gray-500 uppercase mb-4">Поделиться в:</p>
+                        <div class="flex justify-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-full border-2 border-gray-800 wf-box text-xl cursor-pointer">TG</div>
+                            <div class="w-12 h-12 rounded-full border-2 border-gray-800 wf-box text-xl cursor-pointer">WA</div>
+                            <div class="w-12 h-12 rounded-full border-2 border-gray-800 wf-box text-xl cursor-pointer">VK</div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <button class="wf-btn flex-1 bg-white border-2 border-gray-400 text-sm">Скопировать ссылку</button>
+                            <button class="wf-btn flex-1 wf-btn-primary text-sm">Скачать картинку ↓</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Simple Interactivity Script -->
+    <script>
+        function nav(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function simulateLoading() {
+            nav('screen2');
+            setTimeout(() => {
+                nav('screen3');
+            }, 2500); // Имитация загрузки 2.5 сек
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

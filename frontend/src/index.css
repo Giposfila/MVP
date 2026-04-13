@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: monospace;
+  background-color: #f3f4f6;
+  color: #111827;
+}
+
+.wf-container {
+  max-width: 1024px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  min-height: 100vh;
+  border-left: 2px solid #e5e7eb;
+  border-right: 2px solid #e5e7eb;
+}
+
+.wf-box {
+  border: 2px dashed #9ca3af;
+  background-color: #f9fafb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.wf-btn {
+  border: 2px solid #374151;
+  background-color: #e5e7eb;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.wf-btn:hover {
+  background-color: #d1d5db;
+}
+
+.wf-btn-primary {
+  background-color: #374151;
+  color: white;
+}
+
+.wf-btn-primary:hover {
+  background-color: #1f2937;
+}
+
+.wf-header {
+  border-bottom: 2px solid #e5e7eb;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #ffffff;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .5; }
+}
